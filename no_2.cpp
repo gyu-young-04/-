@@ -3,11 +3,12 @@
 #include <string>
 using namespace std;
 
-
 int N,M;
 
+// 얼음 개수 문제 
+
 vector<vector<bool>> visit;
-vector<vector<int>> arr;
+vector<vector<int>> arr;   
 
 void pull(int i,int j){
     visit[i][j]=true;

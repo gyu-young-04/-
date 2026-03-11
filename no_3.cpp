@@ -5,6 +5,8 @@
 #include <tuple>
 using namespace std;
 
+// 미로탈출
+
 int N,M;
 vector<vector<int>> arr;
 vector<vector<bool>> visit;

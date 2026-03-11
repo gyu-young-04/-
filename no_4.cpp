@@ -2,17 +2,19 @@
 #include <set>
 using namespace std;
 
+// 두 배열 원소 교체
+
 
 int main(){
     int N,K;
     cin>>N>>K;
-    multiset<int> A;
-    multiset<int,greater<int>> B;
+    multiset<int> A;    // 오름차순정렬,중복허용 필요 
+    multiset<int,greater<int>> B;   // 내림차순정렬 중복허용 필요
     long long sum=0;
     int num;
     for(int i=0;i<N;i++){
         cin>>num;
-        sum+=num;
+        sum+=num;           // A배열 전부더해둠
         A.insert(num);
     }
     for(int i=0;i<N;i++){
@@ -36,16 +38,7 @@ int main(){
 
     // 1 2 5
 
-    // 에서 마지막 비교 - a의 값이 더 크거나 같다면 
+    // begin 부터 비교하고 바꿀수있기에 숫자의 차이를 sum에 더해줌
 
-    // k--
-
-    // 6 6
-
-    // 1 2  에서 또 비교 a의 값이 더 작기에 확정
-
-    // 1과 2의 합이 이미 전체합에 들어감
-
-    // 6과 6의 합을 구해서 1과 2의 합을 뺀값을 새로 더해준다
     return 0;
 }

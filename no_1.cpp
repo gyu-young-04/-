@@ -1,16 +1,15 @@
 #include <iostream>
-#include <string>
 using namespace std;
 
+// 정사각형 공간(N) 에서 이동하는 문제
 
 int main(){
     int N;
     cin>>N;
-    cin.ignore();
-    string sentence;
+    cin.ignore();  
     int now_x=0,now_y=0;
     char move;
-    while(cin.get(move)){
+    while(cin.get(move)){   // 개행이 종료조건
         if(move=='\n')
             break;
         if(move==' ')

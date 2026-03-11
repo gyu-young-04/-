@@ -9,9 +9,9 @@ using namespace std;
 
 // 절반의 크기를 설정하고 길이를 도출했는데 길이가 부족하다면
 
-// 최대값의 절반으로 할까 N개에서 절반인 값을 기준으로 할까
+// 정렬을 하면 결국 인덱스 사이 값들도 검증하는 작업 필요
 
-vector<int> length;
+vector<int> length; // 최대값만 필요,정렬x
 int N,M;
 int answer;
 
@@ -25,7 +25,7 @@ int sums(int start,int end){    // 해당범위의 길이의 절반을 조사
             sum+=length[i]-mid;
     }
     if(sum>=M){
-        answer=mid;
+        answer=mid;     // 저장
         return sums(mid+1,end);
     }
     else if(sum<M)
@@ -44,7 +44,6 @@ int main() {
         length.push_back(len);
         max_n=max(max_n,len);
     }
-    // 단순히 숫자 모아놓음
     cout<<sums(0,max_n-1);
     return 0;
 }

@@ -9,7 +9,7 @@ using namespace std;
 int main(){
     int N,M;
     cin>>N>>M;
-    vector<vector<int>> dist(N+1,vector<int>(N+1,1e9));
+    vector<vector<int>> dist(N+1,vector<int>(N+1,1000));
     for(int i=1;i<=N;i++){
         dist[i][i]=0;
     }
@@ -19,7 +19,7 @@ int main(){
         dist[a][b]=1;
         dist[b][a]=1;
     }
-    for(int k=1;k<=N;k++){
+    for(int k=1;k<=N;k++){      // 경유지
         for(int i=1;i<=N;i++){
             for(int j=1;j<=N;j++){
                 dist[i][j]=min(dist[i][j],dist[i][k]+dist[k][j]);
@@ -29,7 +29,7 @@ int main(){
     int fin,mid;
     cin>>fin>>mid;
     int answer=dist[1][mid]+dist[mid][fin];
-    if(answer>=1e9){
+    if(answer>=1000){
         cout<<-1;
         return 0;
     }
